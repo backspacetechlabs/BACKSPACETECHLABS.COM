@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #000000;
+    --bg-secondary: #050508;
+    --bg-surface: #0A0A0F;
+    --bg-surface-elevated: #111118;
+    --accent-cyan: #00D4FF;
+    --accent-purple: #7B61FF;
+    --accent-coral: #FF6B6B;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: #f1f5f9;
+    font-family: var(--font-mono);
+    overflow-x: hidden;
+    margin: 0;
+  }
+}
+
+/* 1. Film Grain Noise Overlay (Human Texture) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* 2. CRT Scanline Subtlety */
+.crt-overlay {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+}
+
+/* 3. 1px Blueprint Architectural Grid */
+.blueprint-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* 4. Tactile Brutalist Cards - Sharp 0px Corners & 1px Solid Neon Borders */
+.brutalist-card {
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 0px !important;
+  background: #050508;
+  box-shadow: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brutalist-card-hover:hover {
+  border-color: #00D4FF;
+  box-shadow: 4px 4px 0px #00D4FF;
+  transform: translate(-2px, -2px);
+}
+
+.brutalist-card-purple {
+  border: 1px solid rgba(123, 97, 255, 0.3);
+  border-radius: 0px !important;
+  background: #050508;
+}
+
+.brutalist-card-purple:hover {
+  border-color: #7B61FF;
+  box-shadow: 4px 4px 0px #7B61FF;
+  transform: translate(-2px, -2px);
+}
+
+/* Sharp Tactile Button */
+.sharp-button {
+  border-radius: 0px !important;
+  border: 1px solid #00D4FF;
+  background: #00D4FF;
+  color: #000000;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  transition: all 0.15s ease-out;
+}
+
+.sharp-button:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  box-shadow: 4px 4px 0px #00D4FF;
+  transform: translate(-2px, -2px);
+}
+
+.sharp-button:active {
+  transform: translate(0px, 0px);
+  box-shadow: none;
+}
+
+/* Custom Utilities */
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.font-display {
+  font-family: 'Outfit', 'Inter', sans-serif;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #FFFFFF 0%, #00D4FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #00D4FF 0%, #7B61FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Keyframes */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #00D4FF;
+  border-radius: 0px;
+}
+
+/* Neural Override Easter Egg Theme */
+body.neural-override {
+  --bg-primary: #05020D;
+  --bg-secondary: #0D061A;
+  --accent-cyan: #7B61FF;
+  --accent-purple: #FF00E5;
+}
